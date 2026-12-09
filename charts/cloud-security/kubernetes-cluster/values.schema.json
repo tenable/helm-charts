@@ -177,6 +177,9 @@
     },
     "connector": {
       "properties": {
+        "clusterRoleExplicitPermissions": {
+          "type": "boolean"
+        },
         "enabled": {
           "type": "boolean"
         },

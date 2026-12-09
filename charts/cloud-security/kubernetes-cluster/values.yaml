@@ -38,6 +38,7 @@ apiKeyToken: ""
 apiUrl: ""
 clusterId: null
 connector:
+  clusterRoleExplicitPermissions: false
   enabled: true
   identity: true
   network: true
