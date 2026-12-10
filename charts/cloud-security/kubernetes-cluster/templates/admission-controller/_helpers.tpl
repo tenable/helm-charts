@@ -1,5 +1,17 @@
 {{- define "admissionController.certificateSecretName" -}}
+{{- if (.Values.admissionController.certManager | default dict).enabled -}}
+{{ include "admissionController.resourceNamePrefix" . }}-webhook-tls
+{{- else -}}
 {{ include "admissionController.resourceNamePrefix" . }}-certificate-secret
+{{- end -}}
+{{- end }}
+
+{{- define "admissionController.certificateName" -}}
+{{ include "admissionController.resourceNamePrefix" . }}-webhook
+{{- end }}
+
+{{- define "admissionController.certificateHostname" -}}
+{{- printf "%s-service.%s.svc" (include "admissionController.resourceNamePrefix" .) (include "namespace" .) -}}
 {{- end }}
 
 {{- define "admissionController.containerImage" -}}
@@ -20,7 +32,7 @@ app.kubernetes.io/component: admission-controller
 
 {{- define "admissionController.tls" -}}
 {{ $serverCaCertificate := genCA (printf "%s-ca" (include "admissionController.resourceNamePrefix" .)) 1095 -}}
-{{- $serverCertificateHostname := (printf "%s-service.%s.svc" (include "admissionController.resourceNamePrefix" .) (include "namespace" .)) }}
+{{- $serverCertificateHostname := include "admissionController.certificateHostname" . }}
 {{ $serverCertificate := genSignedCert $serverCertificateHostname nil (list $serverCertificateHostname) 1095 $serverCaCertificate -}}
 serverCaCertificateBase64: {{ $serverCaCertificate.Cert | b64enc }}
 serverCertificateBase64: {{ $serverCertificate.Cert | b64enc }}

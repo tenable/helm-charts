@@ -1,0 +1,45 @@
+{{- if and .Values.admissionController.enabled (.Values.admissionController.certManager | default dict).enabled }}
+{{- $prefix := include "admissionController.resourceNamePrefix" . }}
+{{- $namespace := include "namespace" . }}
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: {{ $prefix }}-selfsigned
+  namespace: {{ $namespace }}
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ $prefix }}-ca
+  namespace: {{ $namespace }}
+spec:
+  commonName: {{ $prefix }}-ca
+  duration: 87600h
+  isCA: true
+  issuerRef:
+    name: {{ $prefix }}-selfsigned
+  secretName: {{ $prefix }}-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: {{ $prefix }}-ca
+  namespace: {{ $namespace }}
+spec:
+  ca:
+    secretName: {{ $prefix }}-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: {{ include "admissionController.certificateName" . }}
+  namespace: {{ $namespace }}
+spec:
+  dnsNames:
+    - {{ include "admissionController.certificateHostname" . }}
+  issuerRef:
+    name: {{ $prefix }}-ca
+  secretName: {{ include "admissionController.certificateSecretName" . }}
+{{- end }}

@@ -10,6 +10,17 @@
     },
     "admissionController": {
       "properties": {
+        "certManager": {
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled"
+          ],
+          "type": "object"
+        },
         "containerImage": {
           "properties": {
             "repository": {

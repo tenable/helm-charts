@@ -1,5 +1,7 @@
 accountId: null
 admissionController:
+  certManager:
+    enabled: false
   containerImage:
     repository: cloud-security/kubernetes-cluster-admission-controller
     tag: null
