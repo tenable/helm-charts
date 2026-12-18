@@ -315,6 +315,16 @@ entries:
     - releases/tes-operator-1.9.2.tgz
     version: 1.9.2
   - apiVersion: v2
+    appVersion: 1.9.3
+    created: "2026-12-18T11:39:45.751796+00:00"
+    description: Tenable Enclave Security operator
+    digest: 0052302173eb2a6adabb7ba910648ac41734abb4bfb75eefd168db3cb76d75dd
+    name: tes-operator
+    type: application
+    urls:
+    - releases/tes-operator-1.9.3.tgz
+    version: 1.9.3
+  - apiVersion: v2
     appVersion: 1.9.1
     created: "2026-11-25T23:15:06.070684+05:30"
     description: Tenable Enclave Security operator
